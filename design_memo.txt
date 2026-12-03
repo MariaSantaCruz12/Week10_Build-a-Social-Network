@@ -1,0 +1,8 @@
+memo
+
+I used an undirected graph to represent the social network. Each person is a node, and each friendship is an edge. A friendship goes both ways. When Alex becomes friends with Jordan, I add Jordan to Alex's friend list and Alex to Jordan's friend list. I store each person in a dictionary by name, and each Person object holds a list of its friends. These friend lists form the graph's adjacency list.
+
+A single list of names can show who belongs to the network, but it needs more information to show who is friends with whom. A tree works well for a hierarchy, like a company directory, but a social network can have cycles. In my example, Alex, Jordan, and Taylor are all friends with each other. Those three friendships form a triangle, which a tree cannot represent.
+
+The dictionary lets me find each person by name in O(1) time on average. Adding a friendship takes two list appends because both people need a record of the connection. Each append is usually fast, although a list sometimes needs more space as it grows. Storing each friendship twice uses extra space, but it lets me see either person's friends directly. Printing the network takes O(V + E) time, where V is the number of people and E is the number of friendships. The program visits each person and reads each friendship twice when it prints the two friend lists.
+
